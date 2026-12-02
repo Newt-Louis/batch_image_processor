@@ -1,8 +1,65 @@
-data_example/
-Outputs/
-
+# --- Personal project: AI rules, agent layer, handoff notes stay local (DECISIONS Q6)
 CLAUDE.md
 .claude/
 handoff/
+agent_layer/
 
+# --- Python / environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# --- IDE / OS
 .idea/
+.vscode/
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# --- Models (download with scripts/download_models.py)
+models/*.onnx
+models/*.zip
+models/*.part
+
+# --- NDA photos: never commit
+input/
+output/
+samples/
+data_example/
+Outputs/
+*_processed/
+review/
+tests/fixtures/private/
+
+# Stray images anywhere (exception: explicitly public fixtures)
+*.jpg
+*.jpeg
+*.JPG
+*.JPEG
+*.heic
+*.HEIC
+*.heif
+*.HEIF
+*.png
+*.PNG
+*.webp
+*.WEBP
+*.Heic
+*.tif
+*.tiff
+*.TIF
+*.TIFF
+*.dng
+*.DNG
+!tests/fixtures/public/**
+
+# --- Run artefacts
+*.log
+report.csv
+*.part

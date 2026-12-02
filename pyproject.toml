@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "field-photo-processor"
+version = "0.1.0"
+description = "Offline batch photo sanitizer for factory field audits (orient, face blur, timestamp, compress)."
+readme = "docs/SPEC.md"
+requires-python = ">=3.11"
+dependencies = [
+  "gradio>=6.0,<7",
+  "pillow>=10.4",
+  "pillow-heif>=0.18",
+  "numpy>=1.26",
+  "opencv-python-headless>=4.9,<5.1",  # 5.1 wheels need macOS 15
+  "onnxruntime>=1.18",
+]
+
+[project.optional-dependencies]
+# Windows + NVIDIA only. Uninstall `onnxruntime` first: the two packages must not coexist.
+gpu = ["onnxruntime-gpu>=1.18"]
+
+[project.scripts]
+field-photo = "pipeline.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipeline", "src/ui"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "PTH", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PTH"]
