@@ -7,7 +7,7 @@ name = "field-photo-processor"
 version = "0.1.0"
 description = "Offline batch photo sanitizer for factory field audits (orient, face blur, timestamp, compress)."
 readme = "docs/SPEC.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
   "gradio>=6.0,<7",
   "pillow>=10.4",
